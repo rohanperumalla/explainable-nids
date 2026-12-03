@@ -1,0 +1,106 @@
+{
+  "rows": [
+    {
+      "alpha": 0.0,
+      "val_macro_f1": 0.6183,
+      "test_macro_f1": 0.5176,
+      "test_accuracy": 0.7943,
+      "recall": {
+        "Analysis": 0.032,
+        "Backdoor": 0.144,
+        "DoS": 0.098,
+        "Exploits": 0.876,
+        "Fuzzers": 0.708,
+        "Generic": 0.971,
+        "Reconnaissance": 0.808,
+        "Shellcode": 0.775,
+        "Worms": 0.364
+      }
+    },
+    {
+      "alpha": 0.25,
+      "val_macro_f1": 0.6544,
+      "test_macro_f1": 0.5494,
+      "test_accuracy": 0.7885,
+      "recall": {
+        "Analysis": 0.035,
+        "Backdoor": 0.158,
+        "DoS": 0.276,
+        "Exploits": 0.782,
+        "Fuzzers": 0.703,
+        "Generic": 0.97,
+        "Reconnaissance": 0.821,
+        "Shellcode": 0.862,
+        "Worms": 0.568
+      }
+    },
+    {
+      "alpha": 0.5,
+      "val_macro_f1": 0.6541,
+      "test_macro_f1": 0.5725,
+      "test_accuracy": 0.7813,
+      "recall": {
+        "Analysis": 0.095,
+        "Backdoor": 0.254,
+        "DoS": 0.439,
+        "Exploits": 0.677,
+        "Fuzzers": 0.704,
+        "Generic": 0.97,
+        "Reconnaissance": 0.836,
+        "Shellcode": 0.926,
+        "Worms": 0.727
+      }
+    },
+    {
+      "alpha": 0.75,
+      "val_macro_f1": 0.6479,
+      "test_macro_f1": 0.5622,
+      "test_accuracy": 0.7688,
+      "recall": {
+        "Analysis": 0.1,
+        "Backdoor": 0.295,
+        "DoS": 0.422,
+        "Exploits": 0.627,
+        "Fuzzers": 0.704,
+        "Generic": 0.969,
+        "Reconnaissance": 0.845,
+        "Shellcode": 0.955,
+        "Worms": 0.773
+      }
+    },
+    {
+      "alpha": 1.0,
+      "val_macro_f1": 0.5864,
+      "test_macro_f1": 0.5451,
+      "test_accuracy": 0.745,
+      "recall": {
+        "Analysis": 0.196,
+        "Backdoor": 0.664,
+        "DoS": 0.179,
+        "Exploits": 0.595,
+        "Fuzzers": 0.705,
+        "Generic": 0.967,
+        "Reconnaissance": 0.849,
+        "Shellcode": 0.974,
+        "Worms": 0.864
+      }
+    }
+  ],
+  "best": {
+    "alpha": 0.25,
+    "val_macro_f1": 0.6544,
+    "test_macro_f1": 0.5494,
+    "test_accuracy": 0.7885,
+    "recall": {
+      "Analysis": 0.035,
+      "Backdoor": 0.158,
+      "DoS": 0.276,
+      "Exploits": 0.782,
+      "Fuzzers": 0.703,
+      "Generic": 0.97,
+      "Reconnaissance": 0.821,
+      "Shellcode": 0.862,
+      "Worms": 0.568
+    }
+  }
+}

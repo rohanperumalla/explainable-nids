@@ -1,0 +1,63 @@
+{
+  "classes": [
+    "Analysis",
+    "Backdoor",
+    "DoS",
+    "Exploits",
+    "Fuzzers",
+    "Generic",
+    "Reconnaissance",
+    "Shellcode",
+    "Worms"
+  ],
+  "configs": {
+    "xgb-d6-n300": {
+      "val_macro_f1": 0.6015683432754131,
+      "val_accuracy": 0.7310318823578701,
+      "train_s": 12.948641958006192
+    },
+    "xgb-d8-n600": {
+      "val_macro_f1": 0.5952147904011028,
+      "val_accuracy": 0.7301101847584733,
+      "train_s": 36.15667095896788
+    },
+    "xgb-d10-n800": {
+      "val_macro_f1": 0.5951350182815065,
+      "val_accuracy": 0.7295236499224936,
+      "train_s": 69.01161366602173
+    },
+    "rf-300": {
+      "val_macro_f1": 0.5550675083804599,
+      "val_accuracy": 0.7441870208219866,
+      "train_s": 13.058063417032827
+    }
+  },
+  "best_config": "xgb-d6-n300",
+  "val_macro_f1": 0.6015683432754131,
+  "val_macro_f1_tuned": 0.6771001794448763,
+  "test_macro_f1_plain": 0.559784269631678,
+  "test_macro_f1_tuned": 0.5697311656741486,
+  "per_class_recall_tuned": {
+    "Analysis": 0.0,
+    "Backdoor": 0.2058319039451115,
+    "DoS": 0.4756664221080949,
+    "Exploits": 0.6685231764283147,
+    "Fuzzers": 0.7576707357307819,
+    "Generic": 0.9732923533464045,
+    "Reconnaissance": 0.7700228832951945,
+    "Shellcode": 0.8756613756613757,
+    "Worms": 0.7954545454545454
+  },
+  "biases": {
+    "Analysis": -1.25,
+    "Backdoor": -0.5,
+    "DoS": 0.5,
+    "Exploits": 0.75,
+    "Fuzzers": 1.0,
+    "Generic": 1.5,
+    "Reconnaissance": -1.0,
+    "Shellcode": -0.75,
+    "Worms": 0.0
+  },
+  "elapsed_s": 135.47747206687927
+}

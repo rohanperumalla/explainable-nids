@@ -1,0 +1,200 @@
+[
+  {
+    "true": "Analysis",
+    "support": 677,
+    "recall": 0.15805022156573117,
+    "top_confusions": [
+      [
+        "Backdoor",
+        461,
+        0.681
+      ],
+      [
+        "Exploits",
+        55,
+        0.081
+      ],
+      [
+        "DoS",
+        53,
+        0.078
+      ]
+    ]
+  },
+  {
+    "true": "Backdoor",
+    "support": 583,
+    "recall": 0.6963979416809606,
+    "top_confusions": [
+      [
+        "Analysis",
+        102,
+        0.175
+      ],
+      [
+        "DoS",
+        58,
+        0.099
+      ],
+      [
+        "Shellcode",
+        10,
+        0.017
+      ]
+    ]
+  },
+  {
+    "true": "DoS",
+    "support": 4089,
+    "recall": 0.17070188310100268,
+    "top_confusions": [
+      [
+        "Backdoor",
+        2292,
+        0.561
+      ],
+      [
+        "Exploits",
+        529,
+        0.129
+      ],
+      [
+        "Analysis",
+        397,
+        0.097
+      ]
+    ]
+  },
+  {
+    "true": "Exploits",
+    "support": 11132,
+    "recall": 0.6120194035213798,
+    "top_confusions": [
+      [
+        "Backdoor",
+        2452,
+        0.22
+      ],
+      [
+        "Analysis",
+        528,
+        0.047
+      ],
+      [
+        "DoS",
+        466,
+        0.042
+      ]
+    ]
+  },
+  {
+    "true": "Fuzzers",
+    "support": 6062,
+    "recall": 0.6999340151765094,
+    "top_confusions": [
+      [
+        "Backdoor",
+        949,
+        0.157
+      ],
+      [
+        "Shellcode",
+        335,
+        0.055
+      ],
+      [
+        "Analysis",
+        222,
+        0.037
+      ]
+    ]
+  },
+  {
+    "true": "Generic",
+    "support": 18871,
+    "recall": 0.9710137247628636,
+    "top_confusions": [
+      [
+        "Exploits",
+        309,
+        0.016
+      ],
+      [
+        "DoS",
+        104,
+        0.006
+      ],
+      [
+        "Fuzzers",
+        44,
+        0.002
+      ]
+    ]
+  },
+  {
+    "true": "Reconnaissance",
+    "support": 3496,
+    "recall": 0.8466819221967964,
+    "top_confusions": [
+      [
+        "Backdoor",
+        275,
+        0.079
+      ],
+      [
+        "Shellcode",
+        91,
+        0.026
+      ],
+      [
+        "Exploits",
+        73,
+        0.021
+      ]
+    ]
+  },
+  {
+    "true": "Shellcode",
+    "support": 378,
+    "recall": 0.9656084656084656,
+    "top_confusions": [
+      [
+        "Fuzzers",
+        9,
+        0.024
+      ],
+      [
+        "Exploits",
+        2,
+        0.005
+      ],
+      [
+        "Reconnaissance",
+        1,
+        0.003
+      ]
+    ]
+  },
+  {
+    "true": "Worms",
+    "support": 44,
+    "recall": 0.7727272727272727,
+    "top_confusions": [
+      [
+        "Exploits",
+        6,
+        0.136
+      ],
+      [
+        "Fuzzers",
+        2,
+        0.045
+      ],
+      [
+        "Shellcode",
+        1,
+        0.023
+      ]
+    ]
+  }
+]

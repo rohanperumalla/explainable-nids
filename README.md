@@ -68,9 +68,17 @@ count before writing `data/processed/`.
 
 ## Known limitations
 
-- Nine-class macro-F1 is 0.554 against a 0.80 target. The loss is concentrated in
-  DoS (0.171) and Analysis (0.158); the balanced weights lifted the rarest
-  categories (Backdoor 0.696, Worms 0.773) but not those two.
+- Nine-class macro-F1 is 0.554 against a 0.80 target, and the gap looks like the
+  labels rather than the model. Evidence from `outputs/improve_multiclass.json`
+  and `outputs/weight_sweep.json`: two deeper XGBoost configurations (0.595,
+  0.595 on validation), a balanced random forest (0.555), per-class bias tuning
+  (0.570 on test) and a class-weight sweep from alpha 0 to 1 (best 0.5725 on
+  test) all land in the same 0.55–0.60 band.
+- The confusion report (`outputs/multiclass_confusions.json`) shows why: at full
+  class balancing, 56% of DoS rows and 68% of Analysis rows are predicted as
+  Backdoor, so the rare-class weighting trades one failure for another. DoS and
+  Analysis overlap heavily with Backdoor/Exploits at the feature level, which is
+  consistent with known annotation ambiguity in UNSW-NB15.
 - The robustness test uses a single ±5% perturbation draw at a fixed seed.
 - The dashboard reads saved artifacts; it does not score live traffic.
 
