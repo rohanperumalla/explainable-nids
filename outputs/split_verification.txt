@@ -1,0 +1,6 @@
+UNSW-NB15 split verification (by row count, not filename)
+============================================================
+UNSW_NB15_testing-set.csv: 175,341 rows -> training | label 0: 56,000, label 1: 119,341
+UNSW_NB15_training-set.csv: 82,332 rows -> testing | label 0: 37,000, label 1: 45,332
+
+Verified copies written to data/processed/.

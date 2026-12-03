@@ -1,0 +1,4 @@
+metric,value
+accuracy,0.76075
+macro_f1,0.46580372441587753
+train_s,0.6349321660236456

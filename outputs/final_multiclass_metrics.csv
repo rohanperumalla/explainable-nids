@@ -1,0 +1,2 @@
+model,macro_f1,accuracy,train_s,train_rows
+XGBoost-full-balanced,0.554147033618614,0.7489190858554663,14.47685099998489,119341

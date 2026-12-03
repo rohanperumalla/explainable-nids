@@ -1,0 +1,16 @@
+feature,mean_abs_shap
+sttl,3.193756
+sbytes,0.6816945
+ct_dst_sport_ltm,0.5162131
+ct_state_ttl,0.3987965
+smean,0.35260668
+ct_srv_dst,0.33444571
+service_dns,0.2541012
+dmean,0.22119242
+ct_srv_src,0.21187025
+tcprtt,0.20596209
+dbytes,0.19738387
+swin,0.17774016
+ct_dst_src_ltm,0.15576157
+ct_dst_ltm,0.115067
+service_http,0.055016633

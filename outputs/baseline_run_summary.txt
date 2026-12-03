@@ -1,0 +1,18 @@
+Baseline run summary
+============================================================
+Training subsample: 40,000 stratified rows from verified training split
+Testing subsample:  20,000 stratified rows from verified testing split
+Encoded feature count: 191
+Best binary model by F1: XGBoost
+SHAP explanations generated for 200 flows
+
+              model  train_s  infer_s  accuracy  precision   recall       f1      fpr  roc_auc   tn   fp  fn    tp
+Logistic Regression 0.371302 0.001617   0.80835   0.751736 0.973393 0.848324 0.393858 0.956039 5448 3540 293 10719
+      Random Forest 0.413323 0.027863   0.86465   0.808943 0.987377 0.889298 0.285714 0.978891 6420 2568 139 10873
+            XGBoost 0.320823 0.006029   0.86665   0.812009 0.986106 0.890629 0.279706 0.981340 6474 2514 153 10859
+
+Multiclass:
+  metric    value
+accuracy 0.760750
+macro_f1 0.465804
+ train_s 0.634932

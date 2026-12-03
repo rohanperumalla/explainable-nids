@@ -1,0 +1,81 @@
+# Explainable NIDS — Analyst Dashboard Prototype
+
+An explainable machine-learning network intrusion detection system (NIDS) for the
+ISM Original Work. It trains and compares intrusion-detection models on
+UNSW-NB15, explains individual alerts with SHAP, and serves the results through a
+local Streamlit dashboard aimed at Tier 1/Tier 2 SOC analysts.
+
+## Results (full split — 175,341 train / 82,332 test)
+
+Binary detection, XGBoost, operating point chosen for a ≤5% false-positive budget:
+
+| Metric | Value |
+|---|---|
+| Threshold | 0.83 |
+| F1 | **0.9344** |
+| Precision | 0.9678 |
+| Recall | 0.9031 |
+| False positive rate | **3.68%** |
+
+The default 0.5 threshold produces a 28% FPR at similar F1; the operating point,
+not the model, is what makes this usable for an analyst.
+
+Nine-class attack-category model (balanced class weights, full split):
+
+| Category | Recall | Category | Recall |
+|---|---|---|---|
+| Generic | 0.971 | Exploits | 0.612 |
+| Shellcode | 0.966 | DoS | 0.171 |
+| Reconnaissance | 0.847 | Analysis | 0.158 |
+| Worms | 0.773 | **Macro-F1** | **0.5541** |
+| Fuzzers | 0.700 | Accuracy | 0.7489 |
+
+Feature-perturbation robustness (±5% multiplicative noise on numeric features):
+F1 0.9344 → 0.8436, a **9.08 pp** drop, inside the 10 pp budget.
+
+## Quick start
+
+```bash
+./setup.sh
+source .venv/bin/activate
+python scripts/verify_split.py     # rebuild data/processed from data/raw
+python scripts/train_baseline.py   # three-model baseline on a subsample
+python scripts/final_eval.py       # full-split models + robustness test
+streamlit run app.py
+```
+
+On macOS, `setup.sh` installs `libomp` because XGBoost requires OpenMP.
+
+## Layout
+
+```
+app.py                      Streamlit analyst dashboard
+scripts/verify_split.py     row-count verification of the train/test partitions
+scripts/train_baseline.py   LR / RF / XGBoost on a stratified subsample
+scripts/threshold_sweep.py  FPR/F1 trade-off across 0.05–0.95
+scripts/final_eval.py       full-split nine-class model, binary model, robustness
+outputs/                    every number reported above lives here as CSV/JSON
+data/raw/                   UNSW-NB15 CSVs (not committed)
+data/processed/             verified partitions (not committed)
+```
+
+## Data
+
+UNSW-NB15 is not committed to the repository (92 MB). Download the training and
+testing partitions into `data/raw/` as `UNSW_NB15_training-set.csv` and
+`UNSW_NB15_testing-set.csv`; `verify_split.py` will confirm which is which by row
+count before writing `data/processed/`.
+
+## Known limitations
+
+- Nine-class macro-F1 is 0.554 against a 0.80 target. The loss is concentrated in
+  DoS (0.171) and Analysis (0.158); the balanced weights lifted the rarest
+  categories (Backdoor 0.696, Worms 0.773) but not those two.
+- The robustness test uses a single ±5% perturbation draw at a fixed seed.
+- The dashboard reads saved artifacts; it does not score live traffic.
+
+## Citation
+
+If you use this work, cite the UNSW-NB15 dataset (Moustafa & Slay, 2015) and the
+SHAP method (Lundberg & Lee, 2017). See the ISM assessment for the full reference
+list.
