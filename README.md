@@ -33,6 +33,14 @@ Nine-class attack-category model (balanced class weights, full split):
 Feature-perturbation robustness (±5% multiplicative noise on numeric features):
 F1 0.9344 → 0.8436, a **9.08 pp** drop, inside the 10 pp budget.
 
+## Dashboard
+
+![Analyst dashboard: alert queue, SHAP explanation, and per-flow lookup](outputs/dashboard_full.png)
+
+The Streamlit app presents the same saved artifacts an analyst would see: a
+threshold-controlled alert queue, the top SHAP features for a selected flow,
+and a per-flow lookup. It reads saved outputs; it does not score live traffic.
+
 ## Quick start
 
 ```bash
