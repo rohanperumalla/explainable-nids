@@ -1,0 +1,104 @@
+{
+  "generated_by": "scripts/shap_reliability.py",
+  "sample": {
+    "flows": 300,
+    "attack": 150,
+    "normal": 150
+  },
+  "faithfulness": {
+    "flows": 300,
+    "top_k": 5,
+    "mean_delta_topk": 0.3765639575322469,
+    "mean_delta_random": 0.015406579586631323,
+    "ratio_topk_to_random": 24.441762392153606,
+    "share_flows_topk_beats_random": 0.9733333333333334,
+    "mean_delta_topk_attack_flows": 0.17516030609607697,
+    "mean_delta_topk_normal_flows": 0.5779676089684168
+  },
+  "stability": {
+    "baseline_seed": 42,
+    "design": "bootstrap resample of the training split + subsample/colsample 0.8, so the fit actually differs between runs",
+    "baseline_full_test_accuracy": 0.8653379002089102,
+    "runs": [
+      {
+        "seed": 43,
+        "training_rows": 175341,
+        "full_test_accuracy": 0.86643103532041,
+        "spearman_vs_baseline": 0.9298894417442332,
+        "top10_overlap": 9,
+        "top10_jaccard": 0.8181818181818182,
+        "new_entrants": [
+          "swin"
+        ]
+      },
+      {
+        "seed": 44,
+        "training_rows": 175341,
+        "full_test_accuracy": 0.8706821163095758,
+        "spearman_vs_baseline": 0.9427100104482451,
+        "top10_overlap": 9,
+        "top10_jaccard": 0.8181818181818182,
+        "new_entrants": [
+          "ct_srv_src"
+        ]
+      },
+      {
+        "seed": 45,
+        "training_rows": 175341,
+        "full_test_accuracy": 0.8696618568721761,
+        "spearman_vs_baseline": 0.9320162518950672,
+        "top10_overlap": 9,
+        "top10_jaccard": 0.8181818181818182,
+        "new_entrants": [
+          "ct_srv_src"
+        ]
+      }
+    ],
+    "mean_spearman": 0.9348719013625152,
+    "mean_top10_overlap": 9.0,
+    "min_spearman": 0.9298894417442332
+  },
+  "top_features_seed42": [
+    {
+      "feature": "sttl",
+      "mean_abs_shap": 3.248337984085083
+    },
+    {
+      "feature": "sbytes",
+      "mean_abs_shap": 0.6739144325256348
+    },
+    {
+      "feature": "ct_dst_sport_ltm",
+      "mean_abs_shap": 0.5093652606010437
+    },
+    {
+      "feature": "smean",
+      "mean_abs_shap": 0.4139993488788605
+    },
+    {
+      "feature": "ct_state_ttl",
+      "mean_abs_shap": 0.35862013697624207
+    },
+    {
+      "feature": "ct_srv_dst",
+      "mean_abs_shap": 0.3232732117176056
+    },
+    {
+      "feature": "dbytes",
+      "mean_abs_shap": 0.28789666295051575
+    },
+    {
+      "feature": "service_dns",
+      "mean_abs_shap": 0.2402067631483078
+    },
+    {
+      "feature": "synack",
+      "mean_abs_shap": 0.18855583667755127
+    },
+    {
+      "feature": "dmean",
+      "mean_abs_shap": 0.18097266554832458
+    }
+  ],
+  "runtime_seconds": 17.4
+}

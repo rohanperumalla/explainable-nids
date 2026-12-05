@@ -33,6 +33,20 @@ Nine-class attack-category model (balanced class weights, full split):
 Feature-perturbation robustness (±5% multiplicative noise on numeric features):
 F1 0.9344 → 0.8436, a **9.08 pp** drop, inside the 10 pp budget.
 
+SHAP reliability (`scripts/shap_reliability.py`, 300 held-out flows, half attack
+and half normal):
+
+| Check | Result |
+|---|---|
+| Deletion faithfulness | zeroing the top-5 SHAP features moves P(attack) by **0.377**, against **0.015** for five random features: **24×** |
+| Flows where top-5 deletion beats random | **97.3%** |
+| Stability across 3 bootstrap refits (subsample and colsample 0.8) | Spearman **0.935** (min 0.930), top-10 overlap **9 of 10** |
+| Spread in refit accuracy on the full test split | 0.8653 to 0.8707 |
+
+The stability run bootstraps the training split and enables subsampling, because
+XGBoost with default settings is deterministic: changing `random_state` alone
+retrains an identical model and measures nothing.
+
 ## Dashboard
 
 ![Analyst dashboard: alert queue, SHAP explanation, and per-flow lookup](outputs/dashboard_full.png)
@@ -88,6 +102,11 @@ count before writing `data/processed/`.
   Analysis overlap heavily with Backdoor/Exploits at the feature level, which is
   consistent with known annotation ambiguity in UNSW-NB15.
 - The robustness test uses a single ±5% perturbation draw at a fixed seed.
+- The SHAP deletion test separates the top-5 features from random ones overall,
+  but the effect is far larger on normal flows (0.578) than on attack flows
+  (0.175). The explainer is therefore more faithful at saying why a flow was
+  cleared than why it was flagged. Whether that gap comes from redundancy among
+  attack indicators or from the pull of the base rate is not separated here.
 - The dashboard reads saved artifacts; it does not score live traffic.
 
 ## Citation
