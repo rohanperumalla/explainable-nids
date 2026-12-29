@@ -1,5 +1,7 @@
 # Explainable NIDS - Analyst Dashboard Prototype
 
+[![ci](https://github.com/rohanperumalla/explainable-nids/actions/workflows/ci.yml/badge.svg)](https://github.com/rohanperumalla/explainable-nids/actions/workflows/ci.yml)
+
 An explainable machine-learning network intrusion detection system built for the ISM Original Work. It trains and compares intrusion-detection models on UNSW-NB15, explains individual alerts with SHAP, and serves the results through a local Streamlit dashboard aimed at Tier 1 and Tier 2 SOC analysts.
 
 **Status:** research prototype. The dashboard reads saved artifacts; it does not score live traffic.
@@ -89,7 +91,7 @@ streamlit run app.py
 
 On macOS, `setup.sh` installs `libomp` because XGBoost requires OpenMP.
 
-Every number in this README is read from a saved file in `outputs/`. Nothing is hand-typed from a notebook.
+Every number in this README is read from a saved file in `outputs/`. Nothing is hand-typed from a notebook. `python -m unittest discover -s tests` checks that the two still agree.
 
 ## Repository layout
 
@@ -121,6 +123,10 @@ If you use this work, cite the dataset and the SHAP method:
 
 - Moustafa, N., and Slay, J. (2015). UNSW-NB15: A comprehensive data set for network intrusion detection systems. *Military Communications and Information Systems Conference (MilCIS)*, 1-6.
 - Lundberg, S. M., and Lee, S.-I. (2017). A unified approach to interpreting model predictions. *Advances in Neural Information Processing Systems*, 30.
+
+## Contributing
+
+Bug reports, data notes and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run the tests and what a change needs to include.
 
 ## License
 
